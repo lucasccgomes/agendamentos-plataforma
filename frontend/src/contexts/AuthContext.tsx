@@ -40,7 +40,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         api.defaults.headers.common[
           'Authorization'
         ] = `Bearer ${storedToken}`;
-      } catch (err) {
+      } catch {
         Cookies.remove('app_token');
         Cookies.remove('app_user');
         setUser(null);
@@ -81,8 +81,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       Cookies.set('app_user', JSON.stringify(user), cookieOptions);
 
       router.push('/dashboard');
-    } catch (error: any) {
-      console.error('Erro no login:', error?.response || error?.message);
+    } catch {
       throw new Error('Falha ao fazer login. Verifique as credenciais.');
     }
   };

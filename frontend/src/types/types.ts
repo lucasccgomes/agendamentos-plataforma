@@ -41,7 +41,7 @@ export interface Appointment {
     id: number;
     date: string;
     time: string;
-    professional: Pick<Professional, 'id' | 'name'>;
+    professional: Pick<Professional, 'id' | 'name'> & Partial<Pick<Professional, 'specialty' | 'phone' | 'consultationPrice'>>;
   };
 }
 
