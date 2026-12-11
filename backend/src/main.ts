@@ -7,7 +7,7 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.enableCors({
-    origin: 'https://agendamentos-plataforma.vercel.app',
+    origin: (process.env.CORS_ORIGINS || 'https://agendamentos-plataforma.vercel.app').split(',').map((origin) => origin.trim()),
     credentials: true,                
   });
 

@@ -28,8 +28,13 @@ Plataforma fullstack para agendamento de consultas, construída com:
 git clone https://github.com/lucasccgomes/agendamentos-plataforma.git
 cd agendamentos-plataforma
 
+# Configure as variáveis de ambiente
+cp .env.example .env
+# Preencha POSTGRES_PASSWORD, DATABASE_URL e JWT_SECRET no arquivo .env.
+# Gere valores únicos com: openssl rand -hex 32
+# DATABASE_URL deve usar o host postgres e os dados configurados acima.
 # Inicie a aplicação
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Acesso
@@ -38,7 +43,7 @@ docker-compose up --build
 |-----------|---------------------------|
 | Frontend  | http://localhost:3001     |
 | Backend   | http://localhost:3000     |
-| Postgres  | localhost:5432 (via DB GUI) |
+| Postgres  | Rede interna do Docker |
 
 ---
 
@@ -66,21 +71,7 @@ agendamentos-plataforma/
 
 ## Variáveis de ambiente
 
-### Backend `.env`
-
-```env
-# Local
-DATABASE_URL=postgres://postgres:4237@localhost:5432/(nome-do-banco)
-# Docker
-# DATABASE_URL=postgres://postgres:postgres@postgres:5432/(nome-do-banco)
-DATABASE_SSL=false
-```
-
-### Frontend `.env.local`
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:3000
-```
+Use `.env.example` na raiz para Docker e `backend/.env.example` para execução manual. Configure uma senha exclusiva, uma URL de conexão com a senha codificada quando necessário e um segredo JWT aleatório. Não versione arquivos reais de ambiente. Em produção, utilize TLS com certificado confiável quando necessário e migrations revisadas; a sincronização automática é exclusiva de desenvolvimento e exige `DATABASE_SYNCHRONIZE=true`.
 
 ---
 
@@ -109,7 +100,7 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 
 1. **Clone o projeto:**
 ```bash
-git clone https://github.com/seuusuario/agendamentos-plataforma
+git clone https://github.com/lucasccgomes/agendamentos-plataforma
 cd agendamentos-plataforma
 ```
 
@@ -117,11 +108,12 @@ cd agendamentos-plataforma
 ```bash
 sudo -u postgres psql
 ```
-Dentro do terminal do PostgreSQL:
+Dentro do terminal do PostgreSQL, crie um usuário dedicado e um banco de desenvolvimento:
+
 ```sql
-CREATE DATABASE (nome-do-banco);
-CREATE USER postgres WITH ENCRYPTED PASSWORD '4237';
-GRANT ALL PRIVILEGES ON DATABASE (nome-do-banco) TO postgres;
+CREATE ROLE agendamentos LOGIN;
+\password agendamentos
+CREATE DATABASE agendamentos OWNER agendamentos;
 \q
 ```
 
@@ -138,22 +130,12 @@ npm run start:dev
 cd frontend
 cp .env.local.example .env.local   # ou crie manualmente
 npm install
-npm run dev
+npm run dev -- --port 3001
 ```
 
 ### Arquivos `.env`
 
-**Backend (`backend/.env`)**:
-```env
-DATABASE_URL=postgres://postgres:4237@localhost:5432/agendamentos
-DATABASE_SSL=false
-JWT_SECRET=sua_chave_supersecreta
-```
-
-**Frontend (`frontend/.env.local`)**:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:3000
-```
+Preencha os arquivos copiados dos modelos. Para execução manual, use `localhost` como host do PostgreSQL e configure `CORS_ORIGINS` com a origem real do frontend (por exemplo, `http://localhost:3000`). Para evitar conflito de portas com a API, execute o frontend com `npm run dev -- --port 3001` e ajuste a origem para `http://localhost:3001`.
 
 ---
 
