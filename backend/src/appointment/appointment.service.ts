@@ -63,6 +63,9 @@ export class AppointmentService {
         professional: {
           id: a.schedule.professional.id,
           name: a.schedule.professional.name,
+          specialty: a.schedule.professional.specialty,
+          phone: a.schedule.professional.phone,
+          consultationPrice: a.schedule.professional.consultationPrice == null ? undefined : Number(a.schedule.professional.consultationPrice),
         },
       },
     }));
@@ -91,6 +94,9 @@ export class AppointmentService {
         professional: {
           id: a.schedule.professional.id,
           name: a.schedule.professional.name,
+          specialty: a.schedule.professional.specialty,
+          phone: a.schedule.professional.phone,
+          consultationPrice: a.schedule.professional.consultationPrice == null ? undefined : Number(a.schedule.professional.consultationPrice),
         },
       },
     };

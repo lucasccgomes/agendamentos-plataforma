@@ -20,6 +20,6 @@ describe('AuthController', () => {
   });
 
   it('delegates login to the service', async () => {
-    await expect(controller.login({ user: { id: 1 } } as Request)).resolves.toEqual({ access_token: 'test-token' });
+    await expect(controller.login({ user: { id: 1 } } as unknown as Request)).resolves.toEqual({ access_token: 'test-token' });
   });
 });

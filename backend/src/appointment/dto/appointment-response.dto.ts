@@ -14,6 +14,9 @@ export class AppointmentResponseDto {
     professional: {
       id: number;
       name: string;
+      specialty?: string;
+      phone?: string;
+      consultationPrice?: number;
     };
   };
 }

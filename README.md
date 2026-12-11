@@ -35,6 +35,8 @@ cp .env.example .env
 # Preencha POSTGRES_PASSWORD, DATABASE_URL e JWT_SECRET no arquivo .env.
 # Gere valores únicos com: openssl rand -hex 32
 # DATABASE_URL deve usar o host postgres e os dados configurados acima.
+# Formato: postgresql://USUARIO:SENHA@postgres:5432/BANCO
+# Substitua USUARIO, SENHA e BANCO pelos valores do seu .env.
 # Inicie a aplicação
 docker compose up --build
 ```
