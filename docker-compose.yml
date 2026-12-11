@@ -8,6 +8,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-agendamentos}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
 
   backend:
     build:
@@ -16,11 +21,13 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
       DATABASE_SSL: ${DATABASE_SSL:-false}
+      NODE_ENV: development
       DATABASE_SYNCHRONIZE: ${DATABASE_SYNCHRONIZE:-false}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     ports:
       - '3000:3000'
     command: npm run start:prod

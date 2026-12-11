@@ -19,6 +19,8 @@ Plataforma fullstack para agendamento de consultas, construída com:
 
 ## Instalação com Docker
 
+Este projeto é um laboratório para desenvolvimento local e portfólio, não uma configuração de produção. O Compose inicializa um banco novo automaticamente quando `DATABASE_SYNCHRONIZE=true`.
+
 > **Pré-requisitos**:
 > - Docker
 > - Docker Compose (`docker compose` ou `docker-compose` no terminal)
@@ -93,7 +95,7 @@ Use `.env.example` na raiz para Docker e `backend/.env.example` para execução 
 
 ### Pré-requisitos
 
-- Node.js 18+
+- Node.js 22
 - PostgreSQL instalado e em execução
 
 ### Passo a passo
